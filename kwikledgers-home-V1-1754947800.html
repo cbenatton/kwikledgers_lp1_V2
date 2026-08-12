@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KwikLedgers – Smarter Accounting for Growing Businesses</title>
+<style>
+  /* =========================================================
+     DESIGN TOKENS — extraídos por amostragem de pixel direto
+     dos PNGs oficiais (Formulario_A.png / Home) fornecidos pela Carol.
+     Fonte: mantida Work Sans (confirmado por decisão da Carol,
+     mesmo o mockup Figma usando outra fonte no export).
+     ========================================================= */
+  :root{
+    --ink:#484567;              /* título e corpo — mesma tinta no mockup */
+    --ink-soft:#6B6885;         /* variação mais clara da tinta p/ texto secundário */
+    --blue:#2A5FA5;             /* azul de botão primário (extraído do PNG) */
+    --blue-soft:#5D95C6;        /* stop claro do gradiente do painel de formulário */
+    --blue-deep:#345BA6;        /* stop escuro do gradiente do painel de formulário */
+    --green-check:#38AC6F;      /* checkmark do Hero */
+    --section-bg:#EDEFF2;       /* fundo das seções neutras */
+    --page-blue:#DCE5F2;        /* topo do gradiente geral da página */
+    --page-pink:#EFE2E2;        /* base do gradiente geral da página (footer) */
+    --white:#FFFFFF;
+    --border:#E4E7EF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Work Sans', Helvetica, Arial, sans-serif;
+    color:var(--ink);
+    background:#F2F4F8;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+  .avatar-placeholder{
+    width:48px;height:48px;border-radius:50%;background:#D9DEEA;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-size:11px;color:#8B8FA3;text-align:center;line-height:1.2;
+  }
+  .testi-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+
+  /* ===== HEADER ===== */
+  .top-band{
+    background:linear-gradient(180deg, #DCE5F2 0%, #D3DFEF 22%, #E4EBF4 55%, #F2F4F8 85%, #F2F4F8 100%);
+  }
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    max-width:1200px;margin:0 auto;
+  }
+  header .logo{height:37px;}
+  nav{display:flex;align-items:center;gap:34px;}
+  nav a{font-size:15px;font-weight:400;color:var(--ink);}
+  nav a.active{color:var(--blue);font-weight:400;}
+  .header-actions{display:flex;align-items:center;gap:14px;}
+  .btn{
+    font-size:14.5px;font-weight:700;padding:11px 24px;border-radius:8px;
+    display:inline-block;border:none;cursor:pointer;
+  }
+  .btn-outline{background:transparent;border:1.5px solid var(--blue);color:var(--blue);}
+  .btn-primary{background:var(--blue);color:var(--white);}
+  .btn-orange{background:#FF4E1B;color:var(--white);}
+
+  /* ===== HERO ===== */
+  .hero{padding:56px 0 64px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  h1{
+    font-size:44px;line-height:1.16;font-weight:700;letter-spacing:-.3px;
+    color:var(--ink);margin-bottom:18px;
+  }
+  .hero p.lead{font-size:16px;color:var(--ink);opacity:.85;margin-bottom:24px;max-width:480px;line-height:1.55;}
+  .checks{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;}
+  .check-item{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);}
+  .check-item .check-icon{width:22px;height:22px;flex-shrink:0;}
+  .btn-lg{padding:15px 30px;font-size:15px;border-radius:9px;}
+  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-visual{position:relative;}
+  .hero-visual .layer{position:absolute;top:0;left:0;width:100%;}
+  .hero-visual .layer-outline{transform:translate(-3%,-5%) scale(1.04);transform-origin:top left;}
+  .hero-visual .spacer{width:100%;visibility:hidden;}
+  .lang-toggle{
+    font-size:20px;line-height:1;width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-left:6px;
+    border:1.5px solid var(--border);background:var(--white);cursor:pointer;
+    padding:0;
+  }
+  .lang-toggle:hover{border-color:var(--blue);}
+
+  /* ===== TRUST STRIP (logos reais dos clientes) ===== */
+  .trust-strip{padding:36px 0 60px;}
+  .logo-row{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
+  .logo-row img{height:84px;width:auto;}
+
+  /* ===== SECTION TITLES ===== */
+  .section-title{font-size:32px;font-weight:700;letter-spacing:-.3px;color:var(--ink);text-align:center;}
+  .section-sub{font-size:16px;color:var(--ink);opacity:.75;text-align:center;max-width:560px;margin:12px auto 0;line-height:1.5;}
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials{padding:0 0 72px;}
+  .testimonials .section-title{margin-bottom:40px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:var(--white);border-radius:18px;padding:30px;
+    box-shadow:0 10px 30px rgba(72,69,103,.06);
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .quote-icon{
+    width:34px;height:34px;border-radius:50%;border:1.5px solid #D9DCE6;
+    display:flex;align-items:center;justify-content:center;color:#B7BBCB;font-size:16px;font-weight:700;
+  }
+  .testi-card p.quote{font-size:14.5px;line-height:1.6;color:var(--ink);opacity:.85;flex:1;}
+  .testi-divider{border-top:1px solid var(--border);}
+  .testi-person{display:flex;align-items:center;gap:12px;padding-top:16px;}
+  .testi-person .name{font-weight:700;font-size:14.5px;color:var(--ink);}
+  .testi-person .role{font-size:13px;color:var(--ink);opacity:.65;}
+
+  /* ===== CTA + FORM (subiu na hierarquia) ===== */
+  .cta-form{padding:0 0 80px;}
+  .cta-card{
+    background:var(--white);border-radius:24px;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1fr;
+    box-shadow:0 20px 50px rgba(72,69,103,.08);
+  }
+  .cta-copy{padding:56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+  .cta-copy .logo-mini{height:28px;width:100px;object-fit:contain;margin-bottom:22px;}
+  .cta-copy h2{font-size:30px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:20px;}
+  .cta-copy p{font-size:14.5px;color:var(--ink);opacity:.8;line-height:1.6;margin-bottom:10px;}
+  .form-panel{
+    padding:48px;
+    background:linear-gradient(90deg, var(--blue-soft) 0%, var(--blue-deep) 100%);
+    color:var(--white);display:flex;flex-direction:column;justify-content:center;
+  }
+  .form-panel h3{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:26px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;opacity:.9;}
+  .field input{
+    width:100%;padding:8px 0;background:transparent;border:none;
+    border-bottom:1.5px solid rgba(255,255,255,.55);
+    color:var(--white);font-size:15px;font-family:inherit;
+  }
+  .field input::placeholder{color:rgba(255,255,255,.75);}
+  .field input:focus{outline:none;border-bottom-color:var(--white);}
+  .btn-submit{
+    width:100%;background:var(--white);color:var(--blue-deep);font-weight:700;
+    padding:14px;border-radius:9px;font-size:15px;border:none;cursor:pointer;margin-top:8px;
+  }
+  .consent{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:11.5px;line-height:1.5;opacity:.9;}
+  .consent input{margin-top:2px;}
+
+  /* ===== WHY KWIKLEDGERS ===== */
+  .why{padding:0 0 80px;}
+  .why .section-title{margin-bottom:8px;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;}
+  .why-card{background:var(--white);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(72,69,103,.05);}
+  .why-card .icon-wrap{margin-bottom:22px;}
+  .why-card .icon-wrap svg{width:46px;height:46px;}
+  .why-card h3{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:20px;}
+  .why-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .why-card li{display:flex;gap:10px;font-size:14.5px;color:var(--ink);line-height:1.4;align-items:flex-start;}
+  .why-card li .check-icon-sm{width:20px;height:19px;flex-shrink:0;margin-top:1px;}
+
+  /* ===== WHAT SETS US APART ===== */
+  .apart{padding:0 0 90px;}
+  .apart .section-title{margin-bottom:44px;}
+  .apart-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .apart-card{background:var(--white);border-radius:14px;padding:24px 20px;box-shadow:0 8px 24px rgba(72,69,103,.05);}
+  .apart-card .icon{width:42px;height:42px;margin-bottom:18px;object-fit:contain;}
+  .apart-card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+  .apart-card p{font-size:13px;color:var(--ink);opacity:.7;line-height:1.5;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:40px 0 44px;}
+  .footer-links{display:flex;justify-content:center;gap:40px;margin-bottom:28px;}
+  .footer-links a{font-size:14.5px;color:var(--ink);opacity:.75;}
+  .footer-social{display:flex;justify-content:center;gap:16px;margin-bottom:20px;}
+  .footer-social a{color:var(--ink);opacity:.7;}
+  .footer-legal{display:flex;justify-content:center;gap:24px;margin-bottom:14px;}
+  .footer-legal a{font-size:13.5px;color:var(--ink);opacity:.65;}
+  .footer-copy{text-align:center;font-size:13px;color:var(--ink);opacity:.55;}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .apart-grid{grid-template-columns:repeat(2,1fr);}
+    .cta-card{grid-template-columns:1fr;}
+    nav{display:none;}
+    h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="top-band">
+<header>
+  <img class="logo" src="https://kwikledgers.com/wp-content/uploads/2025/10/KwikLedgers-new-black.png" alt="KwikLedgers">
+  <nav>
+    <a href="https://kwikledgers.com/" class="active" data-i18n="nav_home">Home</a>
+    <a href="https://kwikledgers.com/about/" data-i18n="nav_about">About</a>
+    <a href="https://kwikledgers.com/services-2/" data-i18n="nav_services">Services</a>
+    <a href="https://kwikledgers.com/plans_pricing/" data-i18n="nav_pricing">Pricing</a>
+  </nav>
+  <div class="header-actions">
+    <a href="https://portal.kwikledgers.com/login" class="btn btn-outline" data-i18n="btn_login">Login</a>
+    <a href="#lead-form" class="btn btn-primary" data-i18n="btn_startnow">Start Now</a>
+    <!-- Seletor de idioma: alterna EUA → Brasil → Espanha → EUA a cada clique -->
+    <button type="button" class="lang-toggle" id="langToggle" title="Change language" aria-label="Change language">🇺🇸</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-i18n="hero_h1">Your Business Growth Starts with Smarter Accounting</h1>
+      <p class="lead" data-i18n="hero_lead">We provide trustworthy, accounting with expert human support. Stop worrying about complex finances and focus on what you do best: scaling your business.</p>
+      <div class="checks">
+        <div class="check-item"><img class="check-icon" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/check-fill.png?resize=24%2C24&ssl=1" alt=""> <span data-i18n="hero_check1">Trusted by businesses across industries</span></div>
+        <div class="check-item"><img class="check-icon" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/check-fill.png?resize=24%2C24&ssl=1" alt=""> <span data-i18n="hero_check2">100% digital, secure, and fully supported</span></div>
+        <div class="check-item"><img class="check-icon" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/check-fill.png?resize=24%2C24&ssl=1" alt=""> <span data-i18n="hero_check3">AI-powered + Expert-reviewed</span></div>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#lead-form" class="btn btn-primary btn-lg" data-i18n="hero_btn_start">Start Now</a>
+        <a href="https://portal.kwikledgers.com/sign-up" target="_blank" rel="noopener" class="btn btn-orange btn-lg" data-i18n="hero_btn_seehow">See How It Works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Camada 1: foto da cliente recortada na forma do símbolo -->
+      <img class="spacer" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Grupo-de-mascara-2.png?fit=652%2C398&ssl=1" alt="">
+      <img class="layer" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Grupo-de-mascara-2.png?fit=652%2C398&ssl=1" alt="">
+      <!-- Camada 2: contorno laranja do símbolo, sobreposto com leve deslocamento (efeito de profundidade) -->
+      <img class="layer layer-outline" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Grupo-44.png?fit=654%2C399&ssl=1" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP — logos reais dos clientes (substituindo placeholders Logoipsum do Figma) ============ -->
+<section class="trust-strip">
+  <div class="wrap">
+    <div class="logo-row">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2026/02/Logo-Tecnologia-Tech-Route.png?fit=527%2C327&ssl=1" alt="Tech Route">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2026/02/Logo-Fluxx-.png?fit=847%2C677&ssl=1" alt="Fluxx Finance">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2026/02/Logo-Global-Interway.png?fit=847%2C847&ssl=1" alt="Interway Corp">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2026/02/Logo-Logistica-Stratum-.png?fit=847%2C847&ssl=1" alt="Stratum">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/supreme-logo.png?fit=180%2C180&ssl=1" alt="Supreme Public Adjusting">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/GBN-LOGO.png?fit=200%2C200&ssl=1" alt="GBN Global Business Network">
+      <img src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Sem-nome-500-x-500-px-2.png?fit=500%2C500&ssl=1" alt="NewLogUS">
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTEMUNHOS — subiu na hierarquia (dentro do fluxo do gradiente) ============ -->
+<section class="testimonials">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="testi_title">Client Testimonials</h2>
+    <div class="testi-grid" style="margin-top:44px;">
+      <div class="testi-card">
+        <div class="quote-icon">"</div>
+        <p class="quote" data-i18n="testi1_quote">After more than a decade working with KwikLedgers, their AI and human verification system has reduced my costs, improved access to financial data, and optimized tax strategies. They're efficient and cost-saving, and I highly recommend them.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-person">
+          <img class="testi-avatar" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Depth-7-Frame-0.png?fit=60%2C60&ssl=1" alt="John F.">
+          <div>
+            <div class="name">John F.</div>
+            <div class="role" data-i18n="testi1_role">President of Supreme Public Adjusting LLC</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-icon">"</div>
+        <p class="quote" data-i18n="testi2_quote">Before KwikLedgers, poor communication and turnover made things stressful. The onboarding here was simple, and since then, everything has been smooth. They are trustworthy and communicative, and I highly recommend them.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-person">
+          <img class="testi-avatar" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Depth-7-Frame-0-1.png?fit=61%2C61&ssl=1" alt="Andre Q.">
+          <div>
+            <div class="name">Andre Q.</div>
+            <div class="role" data-i18n="testi2_role">President/CEO of U9 Engineering &amp; Technology Corp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote-icon">"</div>
+        <p class="quote" data-i18n="testi3_quote">I had a frustrating experience with my previous accounting firm, but switching to KwikLedgers changed everything. Their professionalism, efficiency, and reliable service keep my company compliant, and I highly recommend them.</p>
+        <div class="testi-divider"></div>
+        <div class="testi-person">
+          <img class="testi-avatar" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Depth-7-Frame-0-2.png?fit=60%2C60&ssl=1" alt="Marcelo S.">
+          <div>
+            <div class="name">Marcelo S.</div>
+            <div class="role" data-i18n="testi3_role">CEO of GBN Global Business Network LLC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ CTA + FORMULÁRIO — subiu na hierarquia ============ -->
+<section class="cta-form" id="lead-form">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <img class="logo-mini" src="https://kwikledgers.com/wp-content/uploads/2025/10/KwikLedgers-new-black.png" alt="KwikLedgers">
+        <h2 data-i18n="cta_h2">Simplified financial management for your business.</h2>
+        <p data-i18n="cta_p1">We help you stay organized, compliant, and prepare your company to grow with confidence.</p>
+        <p data-i18n="cta_p2">Fill out the form and count on our team to guide each step while you focus on what you do best.</p>
+      </div>
+      <div class="form-panel">
+        <h3 data-i18n="form_h3">Get started today, it only takes a minute to fill out the form.</h3>
+        <!-- TODO: destino do submit — endpoint/integração definitiva a confirmar. Placeholder abaixo. -->
+        <form action="#TODO-FORM-ENDPOINT" method="POST">
+          <div class="field">
+            <label data-i18n="form_label_name">Name</label>
+            <input type="text" name="name" placeholder="Full Name" data-i18n-placeholder="form_placeholder_name">
+          </div>
+          <div class="field">
+            <label data-i18n="form_label_email">E-mail*</label>
+            <input type="email" name="email" placeholder="user@email.com" required data-i18n-placeholder="form_placeholder_email">
+          </div>
+          <div class="field">
+            <label data-i18n="form_label_phone">Phone Number</label>
+            <input type="tel" name="phone" placeholder="(ddd) 9-9999-9999" data-i18n-placeholder="form_placeholder_phone">
+          </div>
+          <button type="submit" class="btn-submit" data-i18n="form_submit">Submit</button>
+          <label class="consent">
+            <input type="checkbox" required>
+            <span data-i18n="form_consent">By submitting this form, I agree to receive communications from the company and consent to the processing of my information in line with the Privacy Policy.</span>
+          </label>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY KWIKLEDGERS ============ -->
+<section class="why">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="why_title">Why KwikLedgers?</h2>
+    <p class="section-sub" data-i18n="why_sub">Everything You Need to Stay Compliant and Grow — Without the Headaches</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="15" fill="#2A5FA5"/><path d="M18 20.5l4 4 8-8.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 31l-3 12 8.5-4.5L24 44l3.5-5.5L36 43l-3-12" stroke="#2A5FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <h3 data-i18n="why1_title">Trust &amp; Compliance</h3>
+        <ul>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why1_li1">We keep your books clean, so you can sleep easy</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why1_li2">Stay focused on growth, we'll handle the rules</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why1_li3">Trusted support that grows with your business.</span></li>
+        </ul>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" fill="#2A5FA5"/><text x="24" y="32" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">$</text></svg>
+        </div>
+        <h3 data-i18n="why2_title">Flexibility &amp; Savings</h3>
+        <ul>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why2_li1">Unbeatable Pricing</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why2_li2">Transparent Pricing, No Surprises</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why2_li3">Flexible Plans + Exclusive Discounts</span></li>
+        </ul>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M8 26v-3c0-8.8 7.2-16 16-16s16 7.2 16 16v3" stroke="#2A5FA5" stroke-width="3.4" stroke-linecap="round"/><rect x="5" y="24" width="9" height="14" rx="4" fill="#2A5FA5"/><rect x="34" y="24" width="9" height="14" rx="4" fill="#2A5FA5"/><path d="M43 36c0 4.5-4 7-9 7h-3" stroke="#2A5FA5" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <h3 data-i18n="why3_title">Support &amp; Innovation</h3>
+        <ul>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why3_li1">Dedicated Support</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why3_li2">Multi-Language Support</span></li>
+          <li><img class="check-icon-sm" src="https://i0.wp.com/kwikledgers.com/wp-content/uploads/2025/10/Vector.png?resize=21%2C20&ssl=1" alt=""> <span data-i18n="why3_li3">Innovative Financial &amp; Tax Tech</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT SETS US APART ============ -->
+<section class="apart">
+  <div class="wrap">
+    <h2 class="section-title" data-i18n="apart_title">What Sets Us Apart</h2>
+    <div class="apart-grid">
+      <div class="apart-card">
+        <svg class="icon" viewBox="0 0 48 48" fill="none"><path d="M25.2 6.2c.9 0 1.8.4 2.5 1l14 14c1.3 1.3 1.3 3.5 0 4.9L28.9 39c-1.3 1.3-3.5 1.3-4.9 0L10 25c-.6-.6-1-1.5-1-2.5V9.5C9 7.6 10.6 6 12.5 6H23c.9 0 1.6.1 2.2.2z" fill="#2A5FA5"/><circle cx="17.5" cy="15.5" r="3" fill="#fff"/></svg>
+        <h4 data-i18n="apart1_title">Ultra-Affordable Plans</h4>
+        <p data-i18n="apart1_desc">Professional Accounting without the premium price tag</p>
+      </div>
+      <div class="apart-card">
+        <svg class="icon" viewBox="0 0 48 48" fill="none"><path d="M24 5l16 6v11c0 10-7 17-16 21-9-4-16-11-16-21V11l16-6z" fill="#2A5FA5"/><path d="M16 24l5.5 5.5L33 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h4 data-i18n="apart2_title">100% Digital &amp; Secure</h4>
+        <p data-i18n="apart2_desc">Access your finances anytime, anywhere</p>
+      </div>
+      <div class="apart-card">
+        <svg class="icon" viewBox="0 0 48 48" fill="none"><path d="M12 4h24v38l-4-3-4 3-4-3-4 3-4-3-4 3V4z" fill="#2A5FA5"/><path d="M17 15h14M17 21h14M17 27h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h4 data-i18n="apart3_title">Transparent Pricing</h4>
+        <p data-i18n="apart3_desc">No hidden fees, ever</p>
+      </div>
+      <div class="apart-card">
+        <svg class="icon" viewBox="0 0 48 48" fill="none"><circle cx="20" cy="20" r="13" fill="#2A5FA5"/><path d="M15 20l3.5 3.5L26.5 15" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29.5 29.5L41 41" stroke="#2A5FA5" stroke-width="5" stroke-linecap="round"/></svg>
+        <h4 data-i18n="apart4_title">Expert Oversight</h4>
+        <p data-i18n="apart4_desc">Trusted experts watching your numbers, always.</p>
+      </div>
+      <div class="apart-card">
+        <svg class="icon" viewBox="0 0 48 48" fill="none"><rect x="6" y="27" width="7" height="15" rx="1.5" fill="#2A5FA5"/><rect x="20.5" y="19" width="7" height="23" rx="1.5" fill="#2A5FA5"/><rect x="35" y="10" width="7" height="32" rx="1.5" fill="#2A5FA5"/><path d="M6 15l10-7 8 5 12-9" stroke="#2A5FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><path d="M31 4l2 4.3 4.7.6-3.5 3.2.9 4.6L31 14.5l-4.1 2.2.9-4.6-3.5-3.2 4.7-.6z" fill="#FF4E1B"/></svg>
+        <h4 data-i18n="apart5_title">Proven Track Record</h4>
+        <p data-i18n="apart5_desc">Success stories written in our clients' books.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="https://kwikledgers.com/" data-i18n="footer_home">Home</a>
+      <a href="https://kwikledgers.com/about/" data-i18n="footer_about">About</a>
+      <a href="https://kwikledgers.com/services-2/" data-i18n="footer_services">Services</a>
+      <a href="https://kwikledgers.com/plans_pricing/" data-i18n="footer_pricing">Pricing</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/kwikledgers" aria-label="Instagram EUA"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.85"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1"/></svg></a>
+      <a href="https://www.linkedin.com/company/kwikledgers/" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.85"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M9 9h4v2c.6-1 1.9-2.2 3.9-2.2 3 0 4.1 2 4.1 5.1V21h-4v-6.5c0-1.3-.5-2.2-1.7-2.2-1 0-1.6.7-1.9 1.3-.1.2-.1.5-.1.8V21H9z"/></svg></a>
+      <a href="https://www.facebook.com/kwikledgers" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.85"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.6V3.7C15.9 3.6 15 3.5 13.9 3.5c-2.3 0-3.9 1.4-3.9 4v2.4H7.3V13H10v8z"/></svg></a>
+    </div>
+    <div class="footer-legal">
+      <a href="https://app.termly.io/policy-viewer/policy.html?policyUUID=a99ecf2e-3f16-46c8-9386-7e67e2d4b9c0" data-i18n="footer_privacy">Privacy Policy</a>
+      <a href="https://app.termly.io/policy-viewer/policy.html?policyUUID=a99ecf2e-3f16-46c8-9386-7e67e2d4b9c0" data-i18n="footer_terms">Terms of Service</a>
+    </div>
+    <div class="footer-copy" data-i18n="footer_copy">© 2025 Kwik Ledgers. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Dicionário de tradução — EN / PT / ES
+  var i18n = {
+    en: {
+      nav_home:"Home", nav_about:"About", nav_services:"Services", nav_pricing:"Pricing",
+      btn_login:"Login", btn_startnow:"Start Now",
+      hero_h1:"Your Business Growth Starts with Smarter Accounting",
+      hero_lead:"We provide trustworthy, accounting with expert human support. Stop worrying about complex finances and focus on what you do best: scaling your business.",
+      hero_check1:"Trusted by businesses across industries",
+      hero_check2:"100% digital, secure, and fully supported",
+      hero_check3:"AI-powered + Expert-reviewed",
+      hero_btn_start:"Start Now", hero_btn_seehow:"See How It Works",
+      testi_title:"Client Testimonials",
+      testi1_quote:"After more than a decade working with KwikLedgers, their AI and human verification system has reduced my costs, improved access to financial data, and optimized tax strategies. They're efficient and cost-saving, and I highly recommend them.",
+      testi1_role:"President of Supreme Public Adjusting LLC",
+      testi2_quote:"Before KwikLedgers, poor communication and turnover made things stressful. The onboarding here was simple, and since then, everything has been smooth. They are trustworthy and communicative, and I highly recommend them.",
+      testi2_role:"President/CEO of U9 Engineering &amp; Technology Corp",
+      testi3_quote:"I had a frustrating experience with my previous accounting firm, but switching to KwikLedgers changed everything. Their professionalism, efficiency, and reliable service keep my company compliant, and I highly recommend them.",
+      testi3_role:"CEO of GBN Global Business Network LLC",
+      cta_h2:"Simplified financial management for your business.",
+      cta_p1:"We help you stay organized, compliant, and prepare your company to grow with confidence.",
+      cta_p2:"Fill out the form and count on our team to guide each step while you focus on what you do best.",
+      form_h3:"Get started today, it only takes a minute to fill out the form.",
+      form_label_name:"Name", form_placeholder_name:"Full Name",
+      form_label_email:"E-mail*", form_placeholder_email:"user@email.com",
+      form_label_phone:"Phone Number", form_placeholder_phone:"(ddd) 9-9999-9999",
+      form_submit:"Submit",
+      form_consent:"By submitting this form, I agree to receive communications from the company and consent to the processing of my information in line with the Privacy Policy.",
+      why_title:"Why KwikLedgers?", why_sub:"Everything You Need to Stay Compliant and Grow — Without the Headaches",
+      why1_title:"Trust &amp; Compliance",
+      why1_li1:"We keep your books clean, so you can sleep easy",
+      why1_li2:"Stay focused on growth, we'll handle the rules",
+      why1_li3:"Trusted support that grows with your business.",
+      why2_title:"Flexibility &amp; Savings",
+      why2_li1:"Unbeatable Pricing", why2_li2:"Transparent Pricing, No Surprises", why2_li3:"Flexible Plans + Exclusive Discounts",
+      why3_title:"Support &amp; Innovation",
+      why3_li1:"Dedicated Support", why3_li2:"Multi-Language Support", why3_li3:"Innovative Financial &amp; Tax Tech",
+      apart_title:"What Sets Us Apart",
+      apart1_title:"Ultra-Affordable Plans", apart1_desc:"Professional Accounting without the premium price tag",
+      apart2_title:"100% Digital &amp; Secure", apart2_desc:"Access your finances anytime, anywhere",
+      apart3_title:"Transparent Pricing", apart3_desc:"No hidden fees, ever",
+      apart4_title:"Expert Oversight", apart4_desc:"Trusted experts watching your numbers, always.",
+      apart5_title:"Proven Track Record", apart5_desc:"Success stories written in our clients' books.",
+      footer_home:"Home", footer_about:"About", footer_services:"Services", footer_pricing:"Pricing",
+      footer_privacy:"Privacy Policy", footer_terms:"Terms of Service",
+      footer_copy:"© 2025 Kwik Ledgers. All rights reserved."
+    },
+    pt: {
+      nav_home:"Início", nav_about:"Sobre", nav_services:"Serviços", nav_pricing:"Preços",
+      btn_login:"Entrar", btn_startnow:"Comece Agora",
+      hero_h1:"O Crescimento do Seu Negócio Começa com uma Contabilidade Mais Inteligente",
+      hero_lead:"Oferecemos contabilidade confiável com suporte humano especializado. Pare de se preocupar com finanças complexas e foque no que você faz de melhor: fazer seu negócio crescer.",
+      hero_check1:"Confiança de empresas de diversos setores",
+      hero_check2:"100% digital, seguro e com suporte completo",
+      hero_check3:"Tecnologia de IA + revisão de especialistas",
+      hero_btn_start:"Comece Agora", hero_btn_seehow:"Veja Como Funciona",
+      testi_title:"Depoimentos de Clientes",
+      testi1_quote:"Depois de mais de uma década trabalhando com a KwikLedgers, o sistema deles de IA e verificação humana reduziu meus custos, melhorou o acesso aos dados financeiros e otimizou estratégias fiscais. Eles são eficientes e econômicos, e eu recomendo muito.",
+      testi1_role:"Presidente da Supreme Public Adjusting LLC",
+      testi2_quote:"Antes da KwikLedgers, a comunicação ruim e a rotatividade deixavam tudo estressante. O processo de integração foi simples e, desde então, tudo tem corrido bem. Eles são confiáveis e comunicativos, e eu recomendo muito.",
+      testi2_role:"Presidente/CEO da U9 Engineering &amp; Technology Corp",
+      testi3_quote:"Tive uma experiência frustrante com meu escritório de contabilidade anterior, mas mudar para a KwikLedgers mudou tudo. O profissionalismo, a eficiência e o serviço confiável deles mantêm minha empresa em conformidade, e eu recomendo muito.",
+      testi3_role:"CEO da GBN Global Business Network LLC",
+      cta_h2:"Gestão financeira simplificada para o seu negócio.",
+      cta_p1:"Ajudamos você a se manter organizado, em conformidade e preparado para crescer com confiança.",
+      cta_p2:"Preencha o formulário e conte com nossa equipe para guiar cada etapa enquanto você foca no que faz de melhor.",
+      form_h3:"Comece hoje, leva apenas um minuto para preencher o formulário.",
+      form_label_name:"Nome", form_placeholder_name:"Nome completo",
+      form_label_email:"E-mail*", form_placeholder_email:"voce@email.com",
+      form_label_phone:"Telefone", form_placeholder_phone:"(dd) 9-9999-9999",
+      form_submit:"Enviar",
+      form_consent:"Ao enviar este formulário, concordo em receber comunicações da empresa e consinto com o processamento das minhas informações de acordo com a Política de Privacidade.",
+      why_title:"Por que a KwikLedgers?", why_sub:"Tudo o que você precisa para ficar em conformidade e crescer — sem dor de cabeça",
+      why1_title:"Confiança e Conformidade",
+      why1_li1:"Mantemos sua contabilidade em dia, para você dormir tranquilo",
+      why1_li2:"Foque no crescimento, nós cuidamos das regras",
+      why1_li3:"Suporte de confiança que cresce junto com seu negócio.",
+      why2_title:"Flexibilidade e Economia",
+      why2_li1:"Preços imbatíveis", why2_li2:"Preços transparentes, sem surpresas", why2_li3:"Planos flexíveis + descontos exclusivos",
+      why3_title:"Suporte e Inovação",
+      why3_li1:"Suporte dedicado", why3_li2:"Suporte multilíngue", why3_li3:"Tecnologia financeira e fiscal inovadora",
+      apart_title:"O Que Nos Diferencia",
+      apart1_title:"Planos Super Acessíveis", apart1_desc:"Contabilidade profissional sem o preço premium",
+      apart2_title:"100% Digital e Seguro", apart2_desc:"Acesse suas finanças a qualquer hora, em qualquer lugar",
+      apart3_title:"Preços Transparentes", apart3_desc:"Sem taxas escondidas, nunca",
+      apart4_title:"Supervisão Especializada", apart4_desc:"Especialistas de confiança cuidando dos seus números, sempre.",
+      apart5_title:"Histórico Comprovado", apart5_desc:"Histórias de sucesso escritas nos livros contábeis dos nossos clientes.",
+      footer_home:"Início", footer_about:"Sobre", footer_services:"Serviços", footer_pricing:"Preços",
+      footer_privacy:"Política de Privacidade", footer_terms:"Termos de Serviço",
+      footer_copy:"© 2025 Kwik Ledgers. Todos os direitos reservados."
+    },
+    es: {
+      nav_home:"Inicio", nav_about:"Nosotros", nav_services:"Servicios", nav_pricing:"Precios",
+      btn_login:"Iniciar sesión", btn_startnow:"Comenzar Ahora",
+      hero_h1:"El Crecimiento de Tu Negocio Comienza con una Contabilidad Más Inteligente",
+      hero_lead:"Ofrecemos contabilidad confiable con soporte humano experto. Deja de preocuparte por finanzas complejas y concéntrate en lo que mejor sabes hacer: hacer crecer tu negocio.",
+      hero_check1:"Confiado por empresas de diversas industrias",
+      hero_check2:"100% digital, seguro y con soporte completo",
+      hero_check3:"Impulsado por IA + revisado por expertos",
+      hero_btn_start:"Comenzar Ahora", hero_btn_seehow:"Ver Cómo Funciona",
+      testi_title:"Testimonios de Clientes",
+      testi1_quote:"Después de más de una década trabajando con KwikLedgers, su sistema de IA y verificación humana ha reducido mis costos, mejorado el acceso a los datos financieros y optimizado las estrategias fiscales. Son eficientes y ahorran costos, y los recomiendo mucho.",
+      testi1_role:"Presidente de Supreme Public Adjusting LLC",
+      testi2_quote:"Antes de KwikLedgers, la mala comunicación y la rotación hacían las cosas estresantes. La incorporación fue sencilla y, desde entonces, todo ha funcionado sin problemas. Son confiables y comunicativos, y los recomiendo mucho.",
+      testi2_role:"Presidente/CEO de U9 Engineering &amp; Technology Corp",
+      testi3_quote:"Tuve una experiencia frustrante con mi anterior firma de contabilidad, pero cambiar a KwikLedgers lo cambió todo. Su profesionalismo, eficiencia y servicio confiable mantienen a mi empresa en cumplimiento, y los recomiendo mucho.",
+      testi3_role:"CEO de GBN Global Business Network LLC",
+      cta_h2:"Gestión financiera simplificada para tu negocio.",
+      cta_p1:"Te ayudamos a mantenerte organizado, en cumplimiento y preparado para crecer con confianza.",
+      cta_p2:"Completa el formulario y cuenta con nuestro equipo para guiarte en cada paso mientras te enfocas en lo que mejor haces.",
+      form_h3:"Comienza hoy, solo toma un minuto completar el formulario.",
+      form_label_name:"Nombre", form_placeholder_name:"Nombre completo",
+      form_label_email:"Correo electrónico*", form_placeholder_email:"tu@email.com",
+      form_label_phone:"Teléfono", form_placeholder_phone:"(xx) 9-9999-9999",
+      form_submit:"Enviar",
+      form_consent:"Al enviar este formulario, acepto recibir comunicaciones de la empresa y consiento el procesamiento de mi información de acuerdo con la Política de Privacidad.",
+      why_title:"¿Por qué KwikLedgers?", why_sub:"Todo lo que necesitas para mantenerte en cumplimiento y crecer — sin dolores de cabeza",
+      why1_title:"Confianza y Cumplimiento",
+      why1_li1:"Mantenemos tu contabilidad al día, para que puedas dormir tranquilo",
+      why1_li2:"Concéntrate en crecer, nosotros nos encargamos de las reglas",
+      why1_li3:"Soporte confiable que crece junto con tu negocio.",
+      why2_title:"Flexibilidad y Ahorro",
+      why2_li1:"Precios inmejorables", why2_li2:"Precios transparentes, sin sorpresas", why2_li3:"Planes flexibles + descuentos exclusivos",
+      why3_title:"Soporte e Innovación",
+      why3_li1:"Soporte dedicado", why3_li2:"Soporte multilingüe", why3_li3:"Tecnología financiera y fiscal innovadora",
+      apart_title:"Qué Nos Diferencia",
+      apart1_title:"Planes Súper Accesibles", apart1_desc:"Contabilidad profesional sin el precio premium",
+      apart2_title:"100% Digital y Seguro", apart2_desc:"Accede a tus finanzas en cualquier momento, desde cualquier lugar",
+      apart3_title:"Precios Transparentes", apart3_desc:"Sin tarifas ocultas, nunca",
+      apart4_title:"Supervisión Experta", apart4_desc:"Expertos de confianza cuidando tus números, siempre.",
+      apart5_title:"Trayectoria Comprobada", apart5_desc:"Historias de éxito escritas en los libros contables de nuestros clientes.",
+      footer_home:"Inicio", footer_about:"Nosotros", footer_services:"Servicios", footer_pricing:"Precios",
+      footer_privacy:"Política de Privacidad", footer_terms:"Términos de Servicio",
+      footer_copy:"© 2025 Kwik Ledgers. Todos los derechos reservados."
+    }
+  };
+
+  (function(){
+    var sequence = [
+      {flag:'🇺🇸', lang:'en', label:'English'},
+      {flag:'🇧🇷', lang:'pt', label:'Português'},
+      {flag:'🇪🇸', lang:'es', label:'Español'}
+    ];
+    var idx = 0;
+    var btn = document.getElementById('langToggle');
+
+    function applyLang(lang){
+      var dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+      document.documentElement.setAttribute('lang', lang);
+    }
+
+    btn.addEventListener('click', function(){
+      idx = (idx + 1) % sequence.length;
+      var current = sequence[idx];
+      btn.textContent = current.flag;
+      btn.setAttribute('aria-label', 'Change language (' + current.label + ')');
+      btn.setAttribute('title', current.label);
+      applyLang(current.lang);
+    });
+  })();
+</script>
+</body>
+</html>
